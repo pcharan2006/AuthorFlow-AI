@@ -1,0 +1,50 @@
+﻿services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set root password}
+      MYSQL_DATABASE: flow
+      MYSQL_USER: flow
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set database password}
+    volumes:
+      - database:/var/lib/mysql
+      - publickey:/shared
+    healthcheck:
+      test: ["CMD-SHELL","mysqladmin ping -h 127.0.0.1 && cp /var/lib/mysql/public_key.pem /shared/key.tmp && chmod 644 /shared/key.tmp && mv /shared/key.tmp /shared/mysql.pem"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  app:
+    build: .
+    volumes:
+      - publickey:/shared:ro
+    environment:
+      HOST: 0.0.0.0
+      DB_HOST: mysql
+      DB_PUBLIC_KEY: /shared/mysql.pem
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?set signing key}
+      AI_PROVIDER: ${AI_PROVIDER:-demo}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      AI_DAILY_LIMIT: ${AI_DAILY_LIMIT:-100}
+      GENRES: ${GENRES:-Romance,Fantasy,Mystery}
+      SCORE_WEIGHTS: ${SCORE_WEIGHTS:-30,25,25,20}
+      INPUT_USD_PER_M: ${INPUT_USD_PER_M:-}
+      OUTPUT_USD_PER_M: ${OUTPUT_USD_PER_M:-}
+      JOB_EMAIL: ${JOB_EMAIL:-}
+      JOB_TOKEN: ${JOB_TOKEN:-}
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+  n8n:
+    image: n8nio/n8n:2
+    profiles: ["automation"]
+    ports: ["127.0.0.1:5678:5678"]
+    volumes:
+      - automation:/home/node/.n8n
+volumes:
+  database:
+  publickey:
+  automation:

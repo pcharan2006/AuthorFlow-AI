@@ -1,0 +1,273 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  font:
+    14px/1.55 "Segoe UI",
+    sans-serif;
+  --bg: #f5f6fb;
+  --panel: white;
+  --line: #e4e6f0;
+  --ink: #20213b;
+  --muted: #626882;
+  --tint: #efedff;
+  --accent: #5843ce;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #101220;
+  --panel: #1b1e31;
+  --line: #343952;
+  --ink: #f6f5ff;
+  --muted: #b6bcd4;
+  --tint: #333057;
+  --accent: #c6baff;
+}
+.app,
+.login {
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+.login {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at top left, #dbd6ff, transparent 65%), #f2f6fe;
+}
+.login article {
+  width: min(410px, 92vw);
+  padding: 36px;
+  box-shadow: 0 24px 70px #29215516;
+}
+aside {
+  position: fixed;
+  width: 215px;
+  background: #181932;
+  color: white;
+  inset: 0 auto 0 0;
+  padding: 28px 16px;
+}
+.brand {
+  font-size: 21px;
+  letter-spacing: -0.7px;
+}
+aside small {
+  margin: 40px 10px 12px;
+  color: #a4aac6;
+  letter-spacing: 1.7px;
+}
+aside p {
+  color: #aaaec8;
+  padding: 10px;
+}
+aside button {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: #d4d6ee;
+  padding: 12px;
+  margin: 3px 0;
+}
+aside button.active,
+aside button:hover,
+.primary {
+  background: #6653dc;
+  color: white;
+}
+aside + main {
+  margin-left: 215px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 4%;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+section {
+  padding: 24px 4%;
+  max-width: 1540px;
+  margin: auto;
+}
+article {
+  background: var(--panel);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  box-shadow: 0 3px 10px #17154204;
+}
+div > article + article {
+  margin-top: 14px;
+}
+.grid > article,
+.flex > article,
+.stats > article {
+  margin: 0;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+  color: var(--muted);
+}
+.stats article:first-child {
+  background: #604bd2;
+  color: white;
+}
+h1 {
+  font-size: 29px;
+  letter-spacing: -1px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+h2 {
+  font-size: 17px;
+  font-weight: 650;
+  margin: 6px 0 15px;
+}
+p,
+small {
+  color: var(--muted);
+  margin: 9px 0;
+  display: block;
+  white-space: pre-wrap;
+}
+small {
+  font-size: 12px;
+  margin: 3px 0;
+}
+button,
+.button,
+input:not([hidden]),
+textarea,
+select {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 13px;
+  max-width: 100%;
+  color: inherit;
+}
+button,
+.button {
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover,
+.button:hover,
+tr:hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+button.primary {
+  background: #6250d7;
+  color: white;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.card {
+  text-align: left;
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+}
+form,
+label:not(.button) {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+  text-transform: capitalize;
+}
+input,
+textarea,
+select {
+  min-width: 0;
+  text-transform: none;
+}
+textarea {
+  width: 100%;
+}
+table {
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  margin: 20px 0;
+}
+td,
+th {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+}
+td button {
+  border: none;
+  padding: 0;
+  color: var(--accent);
+}
+tbody tr {
+  cursor: pointer;
+}
+span {
+  padding: 5px 10px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 12px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+progress {
+  width: 100%;
+  accent-color: #6755df;
+  display: block;
+  margin: 4px 0 10px;
+}
+[role="status"] {
+  margin: 12px 0;
+  color: var(--accent);
+}
+strong {
+  color: #da4768;
+}
+section > .flex + article {
+  margin-top: 18px;
+}
+@media (max-width: 800px) {
+  aside {
+    position: static;
+    display: flex;
+    width: auto;
+    overflow: auto;
+    align-items: center;
+    white-space: nowrap;
+    padding: 8px;
+  }
+  aside small,
+  aside p {
+    display: none;
+  }
+  aside + main {
+    margin: 0;
+  }
+  .brand {
+    margin-right: 10px;
+  }
+  header b {
+    display: none;
+  }
+  header {
+    justify-content: flex-end;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  article {
+    padding: 14px;
+  }
+}
