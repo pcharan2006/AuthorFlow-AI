@@ -6,18 +6,18 @@ AuthorFlow AI helps editorial teams in **France, Germany and Mexico** manage the
 
 Independent portfolio project. AuthorFlow AI is unaffiliated with Pocket FM.
 
-[Quick start](#start-locally) ? [Three-minute demo](#three-minute-walkthrough) ? [API](#api) ? [Automation](#n8n) ? [Tests](#verification)
+[Quick start](#start-locally) | [Three-minute demo](#three-minute-walkthrough) | [API](#api) | [Automation](#n8n) | [Tests](#verification)
 
 ![Dashboard showing market distribution, writing genres and conversion stages](docs/dashboard.png)
 
-[Profile and outreach editor](docs/profile.png) ? [Mobile view](docs/mobile.png) ? [Implementation plan](PLAN.md)
+[Profile and outreach editor](docs/profile.png) | [Mobile view](docs/mobile.png) | [Implementation plan](PLAN.md)
 
 ## What you can do
 
 | Task | How AuthorFlow helps |
 | --- | --- |
 | Find writers | Import authorized CSV records, skip duplicates, search and filter by market or stage. |
-| Review fit | Compare a transparent 0?100 score with profile evidence and missing information. |
+| Review fit | Compare a transparent 0-100 score with profile evidence and missing information. |
 | Prepare outreach | Edit, regenerate and approve an initial message and a follow-up in English, French, German or Spanish. |
 | Manage replies | Paste a response, review suggested actions and move cards through seven pipeline stages. |
 | Track results | Check reminders, stage history, conversion rates, request latency and reported token usage. |
